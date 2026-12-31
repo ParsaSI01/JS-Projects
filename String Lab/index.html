@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#101412" />
+
+        <title>String Lab — JavaScript Playground</title>
+
+        <link rel="stylesheet" href="./style.css" />
+        <script src="./script.js" defer></script>
+    </head>
+    <body>
+        <main class="app">
+            <header class="page-header">
+                <p class="eyebrow">
+                    <span class="status-dot"></span>
+                    JAVASCRIPT PLAYGROUND / 01
+                </p>
+
+                <h1>String <span>Lab.</span></h1>
+
+                <p class="description">
+                    A little playground for exploring JavaScript string methods. Type something in, run the analysis,
+                    and see what happens.
+                </p>
+            </header>
+
+            <section class="workspace" aria-labelledby="inputHeading">
+                <div class="section-header">
+                    <div>
+                        <p class="section-label">01 / INPUT</p>
+                        <h2 id="inputHeading">Your text</h2>
+                    </div>
+
+                    <span class="character-count" id="charCount">0 / 500</span>
+                </div>
+
+                <form id="analyzerForm">
+                    <label class="sr-only" for="inputText">Enter some text</label>
+
+                    <textarea
+                        id="inputText"
+                        maxlength="500"
+                        placeholder="Try something like: Hello JavaScript..."
+                        spellcheck="false"
+                    ></textarea>
+
+                    <div class="form-footer">
+                        <p class="input-hint">Up to 500 characters. Spaces count too.</p>
+
+                        <div class="actions">
+                            <button class="button button-secondary" id="clearButton" type="button">Clear</button>
+
+                            <button class="button button-primary" type="submit">
+                                Analyze text
+                                <span aria-hidden="true">↗</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <p class="status-message" id="statusMessage" role="status" aria-live="polite"></p>
+
+                <div class="results-section">
+                    <div class="section-header results-heading">
+                        <div>
+                            <p class="section-label">02 / RESULTS</p>
+                            <h2>String analysis</h2>
+                        </div>
+
+                        <span class="result-tag" id="resultTag">WAITING FOR INPUT</span>
+                    </div>
+
+                    <div class="empty-state" id="emptyState">
+                        <span class="empty-icon">&lt;/&gt;</span>
+                        <p class="empty-title">Nothing to inspect yet.</p>
+                        <p>Your results will show up here after you run an analysis.</p>
+                    </div>
+
+                    <div class="result-grid" id="results" hidden></div>
+
+                    <div class="notice" id="notice" hidden></div>
+                </div>
+            </section>
+
+            <footer class="page-footer">
+                <span>BUILT WITH JAVASCRIPT</span>
+                <span>STRING METHODS / 2026</span>
+            </footer>
+        </main>
+    </body>
+</html>
