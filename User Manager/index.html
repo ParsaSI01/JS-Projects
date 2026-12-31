@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#111a27" />
+        <meta name="description" content="Personnel administration and employee records management." />
+
+        <title>Personnel Administration — Management Console</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+            rel="stylesheet"
+        />
+
+        <link rel="stylesheet" href="./style.css" />
+        <script src="./script.js" defer></script>
+    </head>
+
+    <body>
+        <div class="app-layout">
+            <aside class="sidebar">
+                <a href="#overview" class="brand" aria-label="Personnel administration">
+                    <span class="brand-mark">P</span>
+
+                    <span class="brand-copy">
+                        <strong>PERSONNEL</strong>
+                        <small>ADMINISTRATION</small>
+                    </span>
+                </a>
+
+                <div class="sidebar-divider"></div>
+
+                <p class="nav-caption">MANAGEMENT</p>
+
+                <nav class="navigation" aria-label="Main navigation">
+                    <a href="#overview" class="nav-link active">
+                        <span class="nav-icon" aria-hidden="true">▦</span>
+                        <span>Overview</span>
+                    </a>
+
+                    <a href="#registration" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">＋</span>
+                        <span>Personnel registration</span>
+                    </a>
+
+                    <a href="#records" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">▤</span>
+                        <span>Personnel register</span>
+                    </a>
+
+                    <a href="#dataChecks" class="nav-link">
+                        <span class="nav-icon" aria-hidden="true">⌁</span>
+                        <span>Data governance</span>
+                    </a>
+                </nav>
+
+                <div class="sidebar-bottom">
+                    <div class="sidebar-divider"></div>
+
+                    <div class="administrator">
+                        <span class="administrator-avatar">AD</span>
+
+                        <span class="administrator-details">
+                            <strong>Administrator</strong>
+                            <small>Management access</small>
+                        </span>
+
+                        <span class="online-indicator" title="Local session"></span>
+                    </div>
+
+                    <p class="sidebar-version">MANAGEMENT CONSOLE <span>V1.0</span></p>
+                </div>
+            </aside>
+
+            <div class="main-area">
+                <header class="topbar">
+                    <div class="breadcrumb">
+                        <span>Administration</span>
+                        <span class="breadcrumb-divider">/</span>
+                        <strong>Personnel</strong>
+                    </div>
+
+                    <div class="topbar-right">
+                        <div class="storage-status">
+                            <span class="status-indicator"></span>
+                            <span>LOCAL DATA STORE</span>
+                        </div>
+
+                        <span class="topbar-divider"></span>
+
+                        <span class="access-label">ADMINISTRATOR</span>
+                        <span class="topbar-avatar">AD</span>
+                    </div>
+                </header>
+
+                <main class="content">
+                    <section id="overview" class="page-heading">
+                        <div>
+                            <p class="eyebrow">HUMAN RESOURCES / PERSONNEL OPERATIONS</p>
+                            <h1>Personnel administration</h1>
+                            <p class="page-description">
+                                Maintain personnel information, manage employee records, and monitor data completeness.
+                            </p>
+                        </div>
+
+                        <a href="#registration" class="primary-link">
+                            <span aria-hidden="true">＋</span>
+                            Create personnel record
+                        </a>
+                    </section>
+
+                    <section class="statistics" aria-label="Personnel statistics">
+                        <article class="stat-card stat-blue">
+                            <div class="stat-heading">
+                                <span>TOTAL PERSONNEL</span>
+                                <span class="stat-icon">01</span>
+                            </div>
+
+                            <strong id="totalCount">00</strong>
+                            <span class="stat-description">Registered personnel records</span>
+                            <span class="stat-accent"></span>
+                        </article>
+
+                        <article class="stat-card stat-teal">
+                            <div class="stat-heading">
+                                <span>POSITIONS SPECIFIED</span>
+                                <span class="stat-icon">02</span>
+                            </div>
+
+                            <strong id="jobCount">00</strong>
+                            <span class="stat-description">Records containing a job title</span>
+                            <span class="stat-accent"></span>
+                        </article>
+
+                        <article class="stat-card stat-amber">
+                            <div class="stat-heading">
+                                <span>RECORDS REQUIRING REVIEW</span>
+                                <span class="stat-icon">03</span>
+                            </div>
+
+                            <strong id="missingJobCount">00</strong>
+                            <span class="stat-description">Records without a position specified</span>
+                            <span class="stat-accent"></span>
+                        </article>
+                    </section>
+
+                    <div class="workspace-grid">
+                        <section id="registration" class="panel registration-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <p class="eyebrow">PERSONNEL RECORDS / 01</p>
+                                    <h2>Create personnel record</h2>
+                                    <p class="panel-description">
+                                        Enter the individual's information in the relevant fields.
+                                    </p>
+                                </div>
+
+                                <span class="section-number">01</span>
+                            </div>
+
+                            <form id="userForm">
+                                <div class="form-section">
+                                    <h3 class="form-section-heading">
+                                        <span class="section-marker marker-blue">A</span>
+                                        Personal information
+                                    </h3>
+
+                                    <div class="field-grid">
+                                        <div class="field">
+                                            <label for="name"> First name <span>*</span> </label>
+
+                                            <input
+                                                type="text"
+                                                id="name"
+                                                name="firstName"
+                                                placeholder="Enter first name"
+                                                autocomplete="given-name"
+                                                maxlength="60"
+                                                required
+                                            />
+                                        </div>
+
+                                        <div class="field">
+                                            <label for="family"> Last name <span>*</span> </label>
+
+                                            <input
+                                                type="text"
+                                                id="family"
+                                                name="lastName"
+                                                placeholder="Enter last name"
+                                                autocomplete="family-name"
+                                                maxlength="60"
+                                                required
+                                            />
+                                        </div>
+
+                                        <div class="field field-full">
+                                            <label for="gender">Gender</label>
+
+                                            <select id="gender" name="gender">
+                                                <option value="">Not specified</option>
+                                                <option value="male">Male</option>
+                                                <option value="female">Female</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-divider"></div>
+
+                                <div class="form-section">
+                                    <h3 class="form-section-heading">
+                                        <span class="section-marker marker-purple">B</span>
+                                        Contact information
+                                    </h3>
+
+                                    <div class="field-grid">
+                                        <div class="field field-full">
+                                            <label for="email"> Corporate email address <span>*</span> </label>
+
+                                            <input
+                                                type="email"
+                                                id="email"
+                                                name="email"
+                                                placeholder="name@company.com"
+                                                autocomplete="email"
+                                                maxlength="254"
+                                                required
+                                            />
+                                        </div>
+
+                                        <div class="field field-full">
+                                            <label for="phone">Telephone number</label>
+
+                                            <input
+                                                type="tel"
+                                                id="phone"
+                                                name="phone"
+                                                placeholder="+1 555 123 4567"
+                                                autocomplete="tel"
+                                                maxlength="25"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-divider"></div>
+
+                                <div class="form-section">
+                                    <h3 class="form-section-heading">
+                                        <span class="section-marker marker-orange">C</span>
+                                        Employment information
+                                    </h3>
+
+                                    <div class="field">
+                                        <label for="job">Position / job title</label>
+
+                                        <input
+                                            type="text"
+                                            id="job"
+                                            name="job"
+                                            placeholder="e.g. Software Engineer"
+                                            autocomplete="organization-title"
+                                            maxlength="80"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <p class="required-note"><span>*</span> Mandatory fields</p>
+
+                                    <button type="submit" class="submit-button">
+                                        <span>Create record</span>
+                                        <span aria-hidden="true">→</span>
+                                    </button>
+                                </div>
+
+                                <p id="formMessage" class="message" role="status" aria-live="polite" hidden></p>
+                            </form>
+                        </section>
+
+                        <section id="records" class="panel records-panel">
+                            <div class="panel-heading">
+                                <div>
+                                    <p class="eyebrow">PERSONNEL DATABASE / 02</p>
+                                    <h2>Personnel register</h2>
+                                    <p class="panel-description">
+                                        Review, locate, and maintain registered personnel records.
+                                    </p>
+                                </div>
+
+                                <span class="section-number section-number-purple">02</span>
+                            </div>
+
+                            <div class="records-toolbar">
+                                <form id="searchForm" class="search-form">
+                                    <span class="search-icon" aria-hidden="true">⌕</span>
+
+                                    <input
+                                        type="search"
+                                        id="searchEmail"
+                                        name="search"
+                                        placeholder="Search name, email or position..."
+                                        autocomplete="off"
+                                        aria-label="Search personnel records"
+                                    />
+
+                                    <button type="submit">Search</button>
+                                </form>
+
+                                <div class="file-actions">
+                                    <button type="button" id="importButton" class="file-button">
+                                        <span aria-hidden="true">↑</span>
+                                        Import records
+                                    </button>
+
+                                    <button type="button" id="exportButton" class="file-button export-button">
+                                        <span aria-hidden="true">↓</span>
+                                        Export JSON
+                                    </button>
+
+                                    <input type="file" id="importFile" accept=".json,application/json" hidden />
+                                </div>
+                            </div>
+
+                            <div class="table-information">
+                                <span>PERSONNEL REGISTER</span>
+                                <span id="recordCount">0 OF 0 RECORDS</span>
+                            </div>
+
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th class="number-column">REF.</th>
+                                            <th>PERSONNEL</th>
+                                            <th>EMAIL ADDRESS</th>
+                                            <th>POSITION</th>
+                                            <th>TELEPHONE</th>
+                                            <th>GENDER</th>
+                                            <th class="action-column">ACTION</th>
+                                        </tr>
+                                    </thead>
+
+                                    <tbody id="usersTableBody">
+                                        <tr>
+                                            <td colspan="7" class="empty-table">
+                                                No personnel records are currently available.
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="table-footer">
+                                <span>PERSONNEL REGISTER / MASTER RECORDS</span>
+                                <span id="tableFooterCount">TOTAL: 00</span>
+                            </div>
+                        </section>
+                    </div>
+
+                    <section id="dataChecks" class="panel governance-panel">
+                        <div class="panel-heading governance-heading">
+                            <div>
+                                <p class="eyebrow">DATA GOVERNANCE / 03</p>
+                                <h2>Record validation</h2>
+                                <p class="panel-description">
+                                    Review selected fields for completeness and consistency.
+                                </p>
+                            </div>
+
+                            <span class="section-number section-number-teal">03</span>
+                        </div>
+
+                        <div class="audit-grid">
+                            <article class="audit-item">
+                                <span class="audit-code audit-code-blue">AUDIT 01</span>
+
+                                <div class="audit-copy">
+                                    <h3>Employment data completeness</h3>
+                                    <p>Determine whether every personnel record contains a position.</p>
+                                </div>
+
+                                <button type="button" id="checkIfAllHaveJob" class="audit-button">
+                                    Execute audit <span aria-hidden="true">→</span>
+                                </button>
+                            </article>
+
+                            <article class="audit-item">
+                                <span class="audit-code audit-code-purple">AUDIT 02</span>
+
+                                <div class="audit-copy">
+                                    <h3>Demographic record presence</h3>
+                                    <p>Check whether at least one record specifies Male.</p>
+                                </div>
+
+                                <button type="button" id="checkIfAnyIsMale" class="audit-button">
+                                    Execute audit <span aria-hidden="true">→</span>
+                                </button>
+                            </article>
+                        </div>
+
+                        <p id="actionMessage" class="message" role="status" aria-live="polite" hidden></p>
+                    </section>
+                </main>
+
+                <footer class="footer">
+                    <span class="footer-brand">PERSONNEL <span>ADMINISTRATION</span></span>
+                    <span>Records are stored in this browser.</span>
+                    <span class="footer-version">MANAGEMENT CONSOLE / 1.0</span>
+                </footer>
+            </div>
+        </div>
+    </body>
+</html>
