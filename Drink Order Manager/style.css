@@ -1,0 +1,186 @@
+:root {
+    color-scheme: light;
+
+    --background: #f3f4f6;
+    --surface: #ffffff;
+    --input-background: #ffffff;
+    --text: #252525;
+    --muted: #888888;
+    --border: #e5e5e5;
+
+    --primary: #3976cf;
+    --primary-hover: #2e62ac;
+
+    --secondary: #e9edf3;
+    --secondary-hover: #dce2eb;
+
+    --error: #d33;
+    --danger-hover: #fce8e8;
+}
+
+.dark {
+    color-scheme: dark;
+
+    --background: #20242b;
+    --surface: #2b3038;
+    --input-background: #20242b;
+    --text: #eeeeee;
+    --muted: #aaaaaa;
+    --border: #414750;
+
+    --primary: #3976cf;
+    --primary-hover: #2e62ac;
+
+    --secondary: #414750;
+    --secondary-hover: #505761;
+
+    --error: #ff8585;
+    --danger-hover: #493536;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    transition:
+        background 0.2s,
+        color 0.2s;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+h1 {
+    margin-bottom: 25px;
+    font-size: 28px;
+    text-align: center;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+.card,
+.orders {
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface);
+}
+
+.card {
+    margin-bottom: 20px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input,
+select {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 42px;
+    margin-bottom: 18px;
+    padding: 0 11px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+    background: var(--input-background);
+    color: var(--text);
+    font-size: 14px;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary);
+    outline: 2px solid #93b4ee;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    background: var(--primary);
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--primary-hover);
+}
+
+form button {
+    width: 100%;
+}
+
+.secondary {
+    width: 100%;
+    margin-top: 10px;
+    background: var(--secondary);
+    color: var(--text);
+}
+
+.secondary:hover {
+    background: var(--secondary-hover);
+}
+
+.orders-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.orders-header h2 {
+    margin-bottom: 0;
+}
+
+.clear-button {
+    padding: 6px 10px;
+    background: transparent;
+    color: var(--muted);
+}
+
+.clear-button:hover {
+    background: var(--danger-hover);
+    color: var(--error);
+}
+
+#orderList {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+#orderList li {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+#orderList .empty {
+    border: none;
+    color: var(--muted);
+    text-align: center;
+}
+
+.error {
+    margin: -8px 0 12px;
+    color: var(--error);    
+    font-size: 13px;
+}

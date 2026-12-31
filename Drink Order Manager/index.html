@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Drink Orders</title>
+        <link rel="stylesheet" href="style.css" />
+        <script src="script.js" defer></script>
+    </head>
+    <body>
+        <main class="container">
+            <h1>Drink Orders</h1>
+
+            <section class="card">
+                <h2>New Order</h2>
+
+                <form id="orderForm" novalidate>
+                    <label for="nameInput">Your Name</label>
+                    <input type="text" id="nameInput" placeholder="Enter your name" />
+
+                    <label for="drinkSelect">Your Drink</label>
+                    <select id="drinkSelect">
+                        <option value="" disabled selected>Select a drink</option>
+                        <option value="Coffee">Coffee</option>
+                        <option value="Tea">Tea</option>
+                        <option value="Orange Juice">Orange Juice</option>
+                        <option value="Banana Milkshake">Banana Milkshake</option>
+                    </select>
+
+                    <p id="errorMessage" class="error"></p>
+
+                    <button type="submit">Place Order</button>
+                </form>
+
+                <button type="button" class="secondary" id="themeButton">Toggle Theme</button>
+            </section>
+
+            <section class="orders">
+                <div class="orders-header">
+                    <h2>Orders</h2>
+                    <button type="button" class="clear-button" id="clearButton">Clear All</button>
+                </div>
+
+                <ul id="orderList">
+                    <li class="empty">No orders yet.</li>
+                </ul>
+            </section>
+        </main>
+    </body>
+</html>
